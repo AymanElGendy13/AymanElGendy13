@@ -4,61 +4,123 @@ const CV_URL = "";
 const EMAIL = "aymanel-gendy@hotmail.com";
 // --------------------------------
 
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.documentElement.classList.add("js");
-
-// Email links
-const mailto = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Service request");
-document.querySelectorAll("#mail-link, #mail-link-2").forEach((a) => (a.href = mailto));
-
-// CV links: disabled until a link is set
-document.querySelectorAll("#cv-link, #cv-link-2").forEach((a) => {
-  if (CV_URL) {
-    a.href = CV_URL;
-  } else {
-    a.setAttribute("aria-disabled", "true");
-    a.removeAttribute("href");
-    a.title = "CV link coming soon";
-  }
-});
-
-// Year
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// Test run: reveal lines one by one
-const run = document.querySelector(".run");
-if (run) {
-  run.querySelectorAll(".line").forEach((l, i) => (l.style.transitionDelay = 250 + i * 180 + "ms"));
-  requestAnimationFrame(() => setTimeout(() => run.classList.add("go"), 60));
-}
+// Email + CV links
+document.getElementById("mail-link").href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Service request");
+const cv = document.getElementById("cv-link");
+if (CV_URL) cv.href = CV_URL;
+else { cv.setAttribute("aria-disabled", "true"); cv.removeAttribute("href"); cv.title = "CV link coming soon"; }
 
-// Service "Request" buttons prefill the form
-const select = document.getElementById("f-service");
-document.querySelectorAll(".pick").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    select.value = btn.dataset.service;
-    document.getElementById("request").scrollIntoView({ behavior: "smooth" });
-    select.classList.remove("flash");
-    void select.offsetWidth;
-    select.classList.add("flash");
-    setTimeout(() => document.getElementById("f-name").focus({ preventScroll: true }), 600);
+// Scroll reveal with stagger inside each group
+const groups = new Map();
+document.querySelectorAll(".reveal").forEach((el) => {
+  const p = el.parentElement;
+  const i = groups.get(p) || 0;
+  groups.set(p, i + 1);
+  el.style.setProperty("--d", Math.min(i * 0.09, 0.45) + "s");
+});
+const revealIO = new IntersectionObserver((entries) => {
+  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); } });
+}, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+document.querySelectorAll(".reveal, .steps").forEach((el) => revealIO.observe(el));
+
+// Rotating word in the headline
+const words = ["works.", "scales.", "ships.", "is fast.", "delights."];
+const rot = document.querySelector(".rot-word");
+let wi = 0;
+if (!reduce) setInterval(() => {
+  rot.classList.add("out");
+  setTimeout(() => {
+    wi = (wi + 1) % words.length;
+    rot.textContent = words[wi];
+    rot.classList.remove("out"); rot.classList.add("pre");
+    void rot.offsetWidth;
+    rot.classList.remove("pre");
+  }, 450);
+}, 2600);
+
+// Count-up stats
+const countIO = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const el = e.target, end = +el.dataset.count, t0 = performance.now(), dur = reduce ? 1 : 1200;
+    const step = (t) => { const k = Math.min((t - t0) / dur, 1); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step); countIO.unobserve(el);
+  });
+}, { threshold: 0.6 });
+document.querySelectorAll("[data-count]").forEach((el) => countIO.observe(el));
+
+// Live test runner (loops)
+const items = [...document.querySelectorAll("#run-list li")];
+const bar = document.getElementById("run-bar"), state = document.getElementById("run-state"), result = document.getElementById("run-result");
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+async function runSuite() {
+  items.forEach((li) => { li.className = ""; li.querySelector(".ms").textContent = ""; });
+  bar.style.width = "0"; result.classList.remove("show"); state.textContent = "running"; state.classList.remove("done");
+  await wait(500);
+  for (let i = 0; i < items.length; i++) {
+    const li = items[i];
+    li.classList.add("active");
+    await wait(reduce ? 0 : 650);
+    li.classList.replace("active", "pass");
+    li.querySelector(".ms").textContent = li.dataset.ms + "ms";
+    bar.style.width = ((i + 1) / items.length) * 100 + "%";
+  }
+  state.textContent = "passed"; state.classList.add("done"); result.classList.add("show");
+  if (!reduce) { await wait(4200); runSuite(); }
+}
+runSuite();
+
+// Background glow follows the pointer; tiles get a spotlight
+window.addEventListener("pointermove", (e) => {
+  document.documentElement.style.setProperty("--mx", e.clientX + "px");
+  document.documentElement.style.setProperty("--my", e.clientY + "px");
+}, { passive: true });
+document.querySelectorAll(".tile, .svc").forEach((el) => {
+  el.addEventListener("pointermove", (e) => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--x", e.clientX - r.left + "px");
+    el.style.setProperty("--y", e.clientY - r.top + "px");
   });
 });
 
-// Highlight current section in the side index
-const links = [...document.querySelectorAll(".index a")];
-const byId = Object.fromEntries(links.map((a) => [a.getAttribute("href").slice(1), a]));
-const io = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) {
-        links.forEach((a) => a.classList.remove("on"));
-        byId[e.target.id]?.classList.add("on");
-      }
+// Active nav link
+const navLinks = [...document.querySelectorAll(".nav nav a")];
+const navIO = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting) navLinks.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+  });
+}, { rootMargin: "-45% 0px -50% 0px" });
+navLinks.forEach((a) => { const s = document.querySelector(a.getAttribute("href")); if (s) navIO.observe(s); });
+
+// Service buttons prefill the form
+const select = document.getElementById("f-service");
+document.querySelectorAll(".svc-go").forEach((b) => b.addEventListener("click", () => {
+  select.value = b.dataset.service;
+  document.getElementById("contact").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+  select.classList.remove("flash"); void select.offsetWidth; select.classList.add("flash");
+}));
+
+// Submit to Netlify without leaving the page; falls back to normal submit
+const form = document.getElementById("req-form");
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  form.classList.add("busy");
+  try {
+    const res = await fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(new FormData(form)).toString(),
     });
-  },
-  { rootMargin: "-40% 0px -55% 0px" }
-);
-Object.keys(byId).forEach((id) => {
-  const el = document.getElementById(id);
-  if (el) io.observe(el);
+    if (!res.ok) throw new Error(res.status);
+    form.classList.add("done");
+    form.reset();
+  } catch {
+    form.submit();
+  } finally {
+    form.classList.remove("busy");
+  }
 });

@@ -7,16 +7,19 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="frame" style="display:block;max-width:760px">
-    <section class="intro">
-      <p class="eyebrow"><b class="ok">✓</b> 1 passed, 0 failed</p>
-      <h1>Thank<br><em>you.</em></h1>
-      <p class="lede">Your request is in my inbox. I'll get back to you by email, usually within a couple of days.</p>
-      <div class="actions"><a class="btn primary" href="/">Back to the site</a></div>
+  <div class="bg" aria-hidden="true"><div class="grid"></div><div class="glow"></div></div>
+  <main class="wrap" style="max-width:760px">
+    <section class="hero" style="min-height:100vh;padding-top:0">
+      <div>
+      <p class="badge"><span class="dot"></span>1 passed, 0 failed</p>
+      <h1>Thank you. <span class="rotator"><span class="rot-word">Request received.</span></span></h1>
+      <p class="sub">Your request is in my inbox. I'll get back to you by email, usually within a couple of days.</p>
+      <div class="cta"><a class="btn btn-accent" href="/">Back to the site</a></div>
+      </div>
     </section>
   </main>
 </body>

@@ -4,171 +4,248 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ayman El-Gendy · QA Automation Engineer</title>
-  <meta name="description" content="Ayman El-Gendy, QA Automation Engineer. UI, API, performance and mobile test automation. Request a service or get in touch.">
+  <meta name="description" content="Ayman El-Gendy, QA Automation Engineer. Automated testing for web, APIs, performance and mobile. Request a service or get in touch.">
+  <meta name="theme-color" content="#0a0c0b">
   <meta property="og:title" content="Ayman El-Gendy · QA Automation Engineer">
-  <meta property="og:description" content="I build the tests that let teams ship without holding their breath.">
+  <meta property="og:description" content="I make sure your software works, so your team can ship with confidence.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <div class="bg" aria-hidden="true"><div class="grid"></div><div class="glow"></div></div>
 
-  <div class="frame">
-    <!-- Left rail: name + numbered index, sticky on wide screens -->
-    <header class="rail">
-      <a class="mark" href="#top" aria-label="Ayman El-Gendy, back to top">
-        <span class="mark-dot" aria-hidden="true"></span>AE
-      </a>
-      <nav aria-label="Sections">
-        <ol class="index">
-          <li><a href="#about"><span>01</span>About</a></li>
-          <li><a href="#coverage"><span>02</span>What I test</a></li>
-          <li><a href="#toolkit"><span>03</span>Toolkit</a></li>
-          <li><a href="#services"><span>04</span>Services</a></li>
-          <li><a href="#request"><span>05</span>Request</a></li>
-          <li><a href="#contact"><span>06</span>Contact</a></li>
-        </ol>
-      </nav>
-      <p class="status"><span class="pulse" aria-hidden="true"></span>Open to freelance work</p>
-    </header>
+  <!-- Floating nav -->
+  <header class="nav">
+    <a class="logo" href="#top" aria-label="Ayman El-Gendy, home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      <span>Ayman</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#expertise">Expertise</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-sm btn-accent" href="#contact">Hire me</a>
+  </header>
 
-    <main id="main">
-      <!-- Intro -->
-      <section id="top" class="intro">
-        <p class="eyebrow">Software Test Engineer · QA Automation</p>
-        <h1>Ayman<br><em>El-Gendy</em></h1>
-        <p class="lede">I build the tests that let teams ship without holding their breath. UI, API, performance and mobile, automated and running on every change.</p>
-
-        <div class="run" role="img" aria-label="A test run listing Ayman's testing areas, all passing">
-          <div class="run-bar"><i></i><i></i><i></i><span>ayman.spec</span></div>
-          <pre class="run-body"><code><span class="c-dim">$</span> run ayman --suite=all
-<span class="line"><b class="ok">✓</b> UI automation        <span class="c-dim">Selenium · Playwright · Cypress</span></span>
-<span class="line"><b class="ok">✓</b> API testing          <span class="c-dim">Postman · Rest Assured</span></span>
-<span class="line"><b class="ok">✓</b> Performance          <span class="c-dim">JMeter · k6</span></span>
-<span class="line"><b class="ok">✓</b> Mobile               <span class="c-dim">Appium</span></span>
-<span class="line"><b class="ok">✓</b> Data                 <span class="c-dim">SQL · MySQL</span></span>
-<span class="line summary"><b class="ok">5 passed</b>, 0 failed <span class="c-dim">in 0.42s</span></span></code></pre>
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="badge reveal"><span class="dot"></span>Available for freelance projects</p>
+        <h1 class="reveal">
+          I make sure your software
+          <span class="rotator" aria-live="polite"><span class="rot-word">works.</span></span>
+        </h1>
+        <p class="sub reveal">I'm <strong>Ayman El-Gendy</strong>, a QA Automation Engineer. I build automated tests for web apps, APIs, performance and mobile, so your team can release with confidence.</p>
+        <div class="cta reveal">
+          <a class="btn btn-accent" href="#services">See my services <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" id="cv-link" href="#" target="_blank" rel="noopener">Download CV</a>
         </div>
-
-        <div class="actions">
-          <a class="btn primary" href="#request">Request a service</a>
-          <a class="btn" id="cv-link" href="#" target="_blank" rel="noopener">Download CV</a>
-        </div>
-      </section>
-
-      <!-- 01 About -->
-      <section id="about" class="block">
-        <h2><span>01</span>About</h2>
-        <div class="prose">
-          <p>I'm a Software Test Engineer and QA Automation Engineer who cares about one thing: software that works the way people expect it to.</p>
-          <p>I design test automation frameworks that are fast, readable and built to scale, and I like the messy real-world quality problems that don't fit neatly into a checklist. I'm always looking for a better way to test, automate, and help a team ship with confidence.</p>
-          <p>My GitHub is where I try things out, with projects across UI, API, performance and mobile testing.</p>
-        </div>
-      </section>
-
-      <!-- 02 Coverage -->
-      <section id="coverage" class="block">
-        <h2><span>02</span>What I test</h2>
-        <ul class="rows">
-          <li>
-            <h3>Web UI</h3>
-            <p>End-to-end flows that catch broken journeys before your users do, written with Playwright, Cypress or Selenium.</p>
-          </li>
-          <li>
-            <h3>APIs</h3>
-            <p>Contract, functional and negative tests for REST services with Postman and Rest Assured, wired into CI.</p>
-          </li>
-          <li>
-            <h3>Performance</h3>
-            <p>Load and stress tests with JMeter and k6 that show where things slow down, and why.</p>
-          </li>
-          <li>
-            <h3>Mobile</h3>
-            <p>Automated checks for Android and iOS apps with Appium, on real devices and emulators.</p>
-          </li>
+        <ul class="mini-stats reveal">
+          <li><b data-count="4">0</b><span>testing areas</span></li>
+          <li><b data-count="14">0</b><span>tools I use daily</span></li>
+          <li><b>CI</b><span>tests run on every change</span></li>
         </ul>
-      </section>
+      </div>
 
-      <!-- 03 Toolkit -->
-      <section id="toolkit" class="block">
-        <h2><span>03</span>Toolkit</h2>
-        <dl class="kit">
-          <div><dt>Languages</dt><dd>Java, JavaScript, C, C++, SQL</dd></div>
-          <div><dt>UI</dt><dd>Playwright, Cypress, Selenium</dd></div>
-          <div><dt>API</dt><dd>Postman, Rest Assured</dd></div>
-          <div><dt>Performance</dt><dd>JMeter, k6</dd></div>
-          <div><dt>Mobile</dt><dd>Appium</dd></div>
-          <div><dt>Data</dt><dd>MySQL, PostgreSQL</dd></div>
-        </dl>
-      </section>
+      <!-- Live test runner -->
+      <div class="runner reveal" aria-label="Animated test run showing Ayman's testing areas passing">
+        <div class="runner-top">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="file">ayman.spec.ts</span>
+          <span class="state" id="run-state">running</span>
+        </div>
+        <div class="runner-body">
+          <p class="cmd"><span>$</span> npx test --suite=ayman</p>
+          <ul id="run-list">
+            <li data-ms="412"><i class="ic"></i><span class="name">UI flows work in every browser</span><span class="ms"></span></li>
+            <li data-ms="128"><i class="ic"></i><span class="name">APIs return the right data</span><span class="ms"></span></li>
+            <li data-ms="1840"><i class="ic"></i><span class="name">App stays fast under load</span><span class="ms"></span></li>
+            <li data-ms="655"><i class="ic"></i><span class="name">Mobile app behaves on real devices</span><span class="ms"></span></li>
+            <li data-ms="97"><i class="ic"></i><span class="name">Database stays consistent</span><span class="ms"></span></li>
+          </ul>
+          <div class="progress"><div id="run-bar"></div></div>
+          <p class="result" id="run-result"><b>5 passed</b> · 0 failed · ready to ship</p>
+        </div>
+      </div>
+    </section>
 
-      <!-- 04 Services -->
-      <section id="services" class="block">
-        <h2><span>04</span>Services</h2>
-        <p class="note">Pick one and it fills in the request form for you.</p>
-        <ol class="services">
-          <li>
-            <div>
-              <h3>Test automation setup</h3>
-              <p>A clean, maintainable automation framework for your web app, from first test to running in CI.</p>
-            </div>
-            <button type="button" class="pick" data-service="Test automation setup">Request</button>
-          </li>
-          <li>
-            <div>
-              <h3>API test suite</h3>
-              <p>Coverage for your endpoints, including edge cases and failure paths, with clear reports.</p>
-            </div>
-            <button type="button" class="pick" data-service="API test suite">Request</button>
-          </li>
-          <li>
-            <div>
-              <h3>Performance check</h3>
-              <p>Load tests against your key flows and a short report on bottlenecks and limits.</p>
-            </div>
-            <button type="button" class="pick" data-service="Performance check">Request</button>
-          </li>
-          <li>
-            <div>
-              <h3>Mobile app testing</h3>
-              <p>Automated and exploratory testing for Android and iOS apps.</p>
-            </div>
-            <button type="button" class="pick" data-service="Mobile app testing">Request</button>
-          </li>
-          <li>
-            <div>
-              <h3>QA review</h3>
-              <p>A look at your current testing setup with practical, prioritised fixes.</p>
-            </div>
-            <button type="button" class="pick" data-service="QA review">Request</button>
-          </li>
-        </ol>
-      </section>
+    <!-- Tool ribbon -->
+    <section class="ribbon" aria-label="Tools I work with">
+      <div class="track">
+        <ul>
+          <li>Playwright</li><li>Cypress</li><li>Selenium</li><li>Postman</li><li>Rest Assured</li><li>JMeter</li><li>k6</li>
+          <li>Appium</li><li>Java</li><li>JavaScript</li><li>SQL</li><li>MySQL</li><li>C++</li><li>C</li>
+        </ul>
+        <ul aria-hidden="true">
+          <li>Playwright</li><li>Cypress</li><li>Selenium</li><li>Postman</li><li>Rest Assured</li><li>JMeter</li><li>k6</li>
+          <li>Appium</li><li>Java</li><li>JavaScript</li><li>SQL</li><li>MySQL</li><li>C++</li><li>C</li>
+        </ul>
+      </div>
+    </section>
 
-      <!-- 05 Request form (Netlify Forms) -->
-      <section id="request" class="block">
-        <h2><span>05</span>Request a service</h2>
-        <p class="note">Tell me a little about the project. It lands straight in my inbox and I'll reply by email.</p>
+    <!-- EXPERTISE -->
+    <section id="expertise" class="section wrap">
+      <div class="head reveal">
+        <p class="kicker">Expertise</p>
+        <h2>Four kinds of testing, one goal: <span class="hl">no surprises in production.</span></h2>
+      </div>
 
-        <form class="form" name="service-request" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company-website">
+      <div class="bento">
+        <!-- Web UI -->
+        <article class="tile reveal">
+          <div class="art art-ui" aria-hidden="true">
+            <div class="browser">
+              <div class="b-bar"><i></i><i></i><i></i><span></span></div>
+              <div class="b-body">
+                <span class="sk w60"></span><span class="sk w40"></span>
+                <span class="b-btn"><em>Checkout</em><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              </div>
+              <svg class="cursor" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z"/></svg>
+              <span class="ripple"></span>
+            </div>
+          </div>
+          <h3>Web UI automation</h3>
+          <p>End-to-end tests that click through your app like a real user and catch broken journeys first.</p>
+          <p class="tags">Playwright · Cypress · Selenium</p>
+        </article>
+
+        <!-- API -->
+        <article class="tile reveal">
+          <div class="art art-api" aria-hidden="true">
+            <div class="req"><b class="m get">GET</b> /api/users <span class="st">200</span></div>
+            <div class="req"><b class="m post">POST</b> /api/orders <span class="st">201</span></div>
+            <div class="req"><b class="m put">PUT</b> /api/cart/7 <span class="st">200</span></div>
+            <div class="req"><b class="m del">DEL</b> /api/session <span class="st">204</span></div>
+          </div>
+          <h3>API testing</h3>
+          <p>Functional, contract and edge-case tests for your REST services, running in your pipeline.</p>
+          <p class="tags">Postman · Rest Assured</p>
+        </article>
+
+        <!-- Performance -->
+        <article class="tile reveal">
+          <div class="art art-perf" aria-hidden="true">
+            <svg viewBox="0 0 220 110" preserveAspectRatio="none">
+              <path class="area" d="M0 95 L25 80 L50 86 L75 60 L100 66 L125 44 L150 50 L175 30 L200 36 L220 22 L220 110 L0 110Z"/>
+              <path class="line" d="M0 95 L25 80 L50 86 L75 60 L100 66 L125 44 L150 50 L175 30 L200 36 L220 22"/>
+            </svg>
+            <span class="metric">p95 <b>210ms</b></span>
+            <span class="metric r">1,000 users <b>✓</b></span>
+          </div>
+          <h3>Performance testing</h3>
+          <p>Load and stress tests that show how your app behaves under pressure, and where it slows down.</p>
+          <p class="tags">JMeter · k6</p>
+        </article>
+
+        <!-- Mobile -->
+        <article class="tile reveal">
+          <div class="art art-mobile" aria-hidden="true">
+            <div class="phone">
+              <span class="notch"></span>
+              <div class="screens">
+                <div class="scr"><span class="sk w60"></span><span class="sk w80"></span><span class="pill ok">Login ✓</span></div>
+                <div class="scr"><span class="sk w40"></span><span class="sk w80"></span><span class="pill ok">Cart ✓</span></div>
+                <div class="scr"><span class="sk w80"></span><span class="sk w60"></span><span class="pill ok">Pay ✓</span></div>
+              </div>
+            </div>
+          </div>
+          <h3>Mobile testing</h3>
+          <p>Automated tests for Android and iOS apps on real devices and emulators.</p>
+          <p class="tags">Appium</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section wrap">
+      <div class="head reveal">
+        <p class="kicker">Services</p>
+        <h2>How I can help <span class="hl">your team.</span></h2>
+      </div>
+
+      <div class="services">
+        <article class="svc reveal">
+          <span class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M15 16l2 2 4-4"/></svg></span>
+          <h3>Test automation setup</h3>
+          <p>A clean, maintainable framework for your web app, from the first test to running in CI.</p>
+          <button class="svc-go" data-service="Test automation setup">Request <span>→</span></button>
+        </article>
+        <article class="svc reveal">
+          <span class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg></span>
+          <h3>API test suite</h3>
+          <p>Full coverage of your endpoints, including failures and edge cases, with clear reports.</p>
+          <button class="svc-go" data-service="API test suite">Request <span>→</span></button>
+        </article>
+        <article class="svc reveal">
+          <span class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></svg></span>
+          <h3>Performance check</h3>
+          <p>Load tests on your key flows and a short report on limits and bottlenecks.</p>
+          <button class="svc-go" data-service="Performance check">Request <span>→</span></button>
+        </article>
+        <article class="svc reveal">
+          <span class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+          <h3>Mobile app testing</h3>
+          <p>Automated and exploratory testing for your Android and iOS apps.</p>
+          <button class="svc-go" data-service="Mobile app testing">Request <span>→</span></button>
+        </article>
+        <article class="svc reveal">
+          <span class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M8.5 11l1.8 1.8 3.4-3.4"/></svg></span>
+          <h3>QA review</h3>
+          <p>A look at your current testing setup, with practical fixes in priority order.</p>
+          <button class="svc-go" data-service="QA review">Request <span>→</span></button>
+        </article>
+        <article class="svc svc-cta reveal">
+          <h3>Need something else?</h3>
+          <p>Tell me what you're building and we'll figure out the right tests together.</p>
+          <button class="svc-go" data-service="Something else">Let's talk <span>→</span></button>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" class="section wrap">
+      <div class="head reveal">
+        <p class="kicker">Process</p>
+        <h2>Simple, from first message <span class="hl">to green builds.</span></h2>
+      </div>
+      <ol class="steps">
+        <li class="reveal"><span class="n">1</span><h3>Understand</h3><p>We talk about your product, your users and what keeps breaking.</p></li>
+        <li class="reveal"><span class="n">2</span><h3>Automate</h3><p>I write the tests and plug them into your pipeline.</p></li>
+        <li class="reveal"><span class="n">3</span><h3>Report</h3><p>You get clear results, found bugs, and tests your team can keep running.</p></li>
+      </ol>
+    </section>
+
+    <!-- CONTACT / REQUEST -->
+    <section id="contact" class="section wrap">
+      <div class="contact reveal">
+        <div class="contact-copy">
+          <p class="kicker">Request a service</p>
+          <h2>Let's make your next release <span class="hl">boring.</span></h2>
+          <p>Fill in the form and it lands straight in my inbox. I'll reply by email within a couple of days.</p>
+          <ul class="reach">
+            <li><a id="mail-link" href="#"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></span>aymanel-gendy@hotmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/ayman-el-gendy-b63815232/" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2.5 2.5 0 015 0v4M12 10v7"/></svg></span>LinkedIn</a></li>
+            <li><a href="https://github.com/AymanElGendy13" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 00-6.2 0C6.6 2.8 5.6 3.1 5.6 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004.2 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></span>GitHub</a></li>
+          </ul>
+        </div>
+
+        <form class="form" id="req-form" name="service-request" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company-website">
           <input type="hidden" name="form-name" value="service-request">
           <p class="hp"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
 
-          <div class="field">
-            <label for="f-name">Name</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          <div class="row">
+            <label class="fld"><span>Name</span><input name="name" type="text" autocomplete="name" required></label>
+            <label class="fld"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
           </div>
-          <div class="field">
-            <label for="f-email">Email</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" required>
-          </div>
-          <div class="field">
-            <label for="f-service">Service</label>
-            <select id="f-service" name="service" required>
-              <option value="" disabled selected>Choose one</option>
+          <label class="fld"><span>Service</span>
+            <select name="service" id="f-service" required>
+              <option value="" disabled selected>Choose a service</option>
               <option>Test automation setup</option>
               <option>API test suite</option>
               <option>Performance check</option>
@@ -176,38 +253,26 @@
               <option>QA review</option>
               <option>Something else</option>
             </select>
-          </div>
-          <div class="field">
-            <label for="f-timeline">Timeline <small>optional</small></label>
-            <input id="f-timeline" name="timeline" type="text" placeholder="e.g. within a month">
-          </div>
-          <div class="field wide">
-            <label for="f-details">Project details</label>
-            <textarea id="f-details" name="details" rows="5" required placeholder="What are you building, and what would you like tested?"></textarea>
-          </div>
-          <div class="field wide submit">
-            <button class="btn primary" type="submit">Send request</button>
-            <span>or email <a id="mail-link" href="#">aymanel-gendy@hotmail.com</a></span>
+          </label>
+          <label class="fld"><span>Tell me about the project</span>
+            <textarea name="details" rows="4" required placeholder="What are you building, and what should be tested?"></textarea>
+          </label>
+          <button class="btn btn-accent btn-wide" type="submit"><span class="lbl">Send request</span><span class="arrow">→</span></button>
+
+          <div class="sent" aria-live="polite">
+            <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+            <h3>Request sent!</h3>
+            <p>Thanks, I'll get back to you by email soon.</p>
           </div>
         </form>
-      </section>
+      </div>
+    </section>
+  </main>
 
-      <!-- 06 Contact -->
-      <section id="contact" class="block">
-        <h2><span>06</span>Contact</h2>
-        <ul class="links">
-          <li><a id="mail-link-2" href="#"><span>Email</span>aymanel-gendy@hotmail.com <i aria-hidden="true">↗</i></a></li>
-          <li><a href="https://www.linkedin.com/in/ayman-el-gendy-b63815232/" target="_blank" rel="noopener"><span>LinkedIn</span>ayman-el-gendy <i aria-hidden="true">↗</i></a></li>
-          <li><a href="https://github.com/AymanElGendy13" target="_blank" rel="noopener"><span>GitHub</span>AymanElGendy13 <i aria-hidden="true">↗</i></a></li>
-          <li><a id="cv-link-2" href="#" target="_blank" rel="noopener"><span>CV</span>Download PDF <i aria-hidden="true">↗</i></a></li>
-        </ul>
-      </section>
-
-      <footer class="foot">
-        <p><b class="ok">✓</b> All checks passed. © <span id="year">2026</span> Ayman El-Gendy</p>
-      </footer>
-    </main>
-  </div>
+  <footer class="foot wrap">
+    <p>© <span id="year">2026</span> Ayman El-Gendy</p>
+    <p class="mono"><span class="dot"></span>All checks passed</p>
+  </footer>
 
   <script src="main.js"></script>
 </body>
