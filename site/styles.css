@@ -394,3 +394,6 @@ h3 { font: 700 21px/1.25 var(--head); letter-spacing: -.01em; margin: 0 0 8px; }
 .fld > span { font: 600 15px var(--head); color: var(--text); display: flex; align-items: center; gap: 8px; }
 .fld > span::before { content: "›"; font: 500 16px var(--mono); color: var(--accent); }
 .fld input::placeholder, .fld textarea::placeholder { color: #5f6a64; }
+
+/* ---------- Free badge ---------- */
+.free { position: absolute; top: 24px; right: 24px; padding: 5px 12px; border-radius: 999px; font: 600 13px var(--sans); color: var(--accent-ink); background: var(--accent); box-shadow: 0 6px 24px -6px rgba(62,224,127,.6); }
