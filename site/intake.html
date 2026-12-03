@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project intake · Ayman ElGendy</title>
+  <meta name="description" content="Tell me about your project. About 2 minutes, and you get a test plan, an estimate and a timeline within 24 to 48 hours.">
+  <meta name="theme-color" content="#0a0c0b">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .intake { max-width: 720px; margin: 0 auto; padding: 56px max(5vw, 16px) 80px; }
+    .intake .back { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .intake .back:hover { color: var(--accent); }
+    .intake h1 { font: 700 clamp(32px, 6vw, 46px)/1.05 var(--head); letter-spacing: -.02em; margin: 18px 0 10px; }
+    .intake .lead { color: var(--muted); margin: 0 0 28px; max-width: 60ch; }
+    .card-form { background: var(--card); border: 1px solid rgba(255,255,255,.08); border-radius: 20px; padding: clamp(20px, 4vw, 36px); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { position: relative; }
+    .chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
+    .chip b { display: inline-block; font: 500 14px var(--sans); padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); color: var(--text); cursor: pointer; user-select: none; transition: border-color .2s, background .2s; }
+    .chip input:checked + b { border-color: var(--accent); background: rgba(62,224,127,.12); color: var(--accent); }
+    .chip input:focus-visible + b { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .req { color: var(--accent); }
+    .opt { color: var(--muted); font: 400 13px var(--sans); }
+    .money { display: flex; align-items: center; gap: 10px; }
+    .money input { flex: 1; }
+    .money em { font: 600 14px var(--mono); color: var(--muted); font-style: normal; }
+    .bad input, .bad select, .bad textarea, .bad .chip b { border-color: #ff7b6e !important; }
+    .err { color: #ff7b6e; font-size: 13px; }
+    .fail { color: #ff7b6e; font-size: 14px; margin: 0; }
+    .fail a { color: var(--accent); }
+    @media (max-width: 600px) { .row { grid-template-columns: 1fr !important; } }
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><div class="grid"></div><div class="glow"></div></div>
+  <main class="intake">
+    <a class="back" href="./">← aymanelgendy.pages.dev</a>
+    <h1>Tell me about your project</h1>
+    <p class="lead">About 2 minutes. I'll reply within 24 to 48 hours with a test plan, an estimate and a timeline.</p>
+
+    <div class="card-form">
+      <form class="form" id="intake" novalidate>
+        <p class="hp"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
+
+        <div class="row">
+          <label class="fld" data-req><span>Your name <i class="req">*</i></span><input name="Your name" type="text" autocomplete="name"></label>
+          <label class="fld" data-req data-email><span>Email <i class="req">*</i></span><input name="Email" type="email" autocomplete="email" placeholder="you@company.com"></label>
+        </div>
+        <div class="row">
+          <label class="fld"><span>WhatsApp number <i class="opt">optional</i></span><input name="WhatsApp number" type="tel" autocomplete="tel"></label>
+          <label class="fld"><span>Company or product name <i class="opt">optional</i></span><input name="Company or product name" type="text" autocomplete="organization"></label>
+        </div>
+
+        <fieldset class="fld" data-req data-multi style="border:0;padding:0;margin:0">
+          <span>What needs testing? <i class="req">*</i> <i class="opt">pick all that apply</i></span>
+          <div class="chips" data-name="What needs testing?">
+            <label class="chip"><input type="checkbox" value="Web"><b>Web</b></label>
+            <label class="chip"><input type="checkbox" value="Android"><b>Android</b></label>
+            <label class="chip"><input type="checkbox" value="iOS"><b>iOS</b></label>
+            <label class="chip"><input type="checkbox" value="Windows desktop"><b>Windows desktop</b></label>
+            <label class="chip"><input type="checkbox" value="API"><b>API</b></label>
+            <label class="chip"><input type="checkbox" value="Other"><b>Other</b></label>
+          </div>
+        </fieldset>
+
+        <label class="fld" data-req><span>Describe the product in 2 or 3 lines <i class="req">*</i></span>
+          <textarea name="Describe the product in 2 or 3 lines" rows="3" placeholder="What it does, who uses it, and a link if you have one"></textarea></label>
+
+        <fieldset class="fld" data-req data-multi style="border:0;padding:0;margin:0">
+          <span>What kind of testing do you need? <i class="req">*</i> <i class="opt">pick all that apply</i></span>
+          <div class="chips" data-name="What kind of testing do you need?" id="kinds">
+            <label class="chip"><input type="checkbox" value="Functional"><b>Functional</b></label>
+            <label class="chip"><input type="checkbox" value="Regression"><b>Regression</b></label>
+            <label class="chip"><input type="checkbox" value="Automation"><b>Automation</b></label>
+            <label class="chip"><input type="checkbox" value="API"><b>API</b></label>
+            <label class="chip"><input type="checkbox" value="Performance"><b>Performance</b></label>
+            <label class="chip"><input type="checkbox" value="Not sure / Other"><b>Not sure / Other</b></label>
+          </div>
+          <label class="fld" id="other" hidden style="margin-top:10px"><span class="opt">Tell me what you need, in your own words</span>
+            <textarea name="Not sure, or need something else? Tell me what you need" rows="3"></textarea></label>
+        </fieldset>
+
+        <div class="row">
+          <label class="fld" data-req><span>Do you have requirements or test cases? <i class="req">*</i></span>
+            <select name="Do you have requirements or test cases?"><option value="">Choose one</option><option>Yes</option><option>Partly</option><option>No</option></select></label>
+          <label class="fld" data-req><span>Can you give me a test environment and test accounts? <i class="req">*</i></span>
+            <select name="Can you give me a test environment and test accounts?"><option value="">Choose one</option><option>Yes</option><option>No</option><option>Need help setting one up</option></select></label>
+        </div>
+
+        <label class="fld"><span>Tech stack <i class="opt">optional</i></span><input name="Tech stack" type="text" placeholder="For example React, .NET, Flutter"></label>
+
+        <div class="row">
+          <label class="fld" data-req><span>When do you need it done? <i class="req">*</i></span>
+            <select name="When do you need it done?"><option value="">Choose one</option><option>Within 1 week</option><option>Within 2 weeks</option><option>Within a month</option><option>Flexible</option></select></label>
+          <label class="fld" data-req><span>Your budget in EGP <i class="req">*</i></span>
+            <span class="money"><input name="Your budget in EGP" type="text" inputmode="numeric"><em>EGP</em></span></label>
+        </div>
+
+        <label class="fld"><span>Anything else? <i class="opt">optional, links to files welcome</i></span>
+          <textarea name="Anything else?" rows="3"></textarea></label>
+
+        <p class="fail" id="fail" hidden></p>
+        <button class="btn btn-accent btn-wide" type="submit"><span class="lbl">Send</span><span class="arrow">→</span></button>
+
+        <div class="sent" aria-live="polite">
+          <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+          <h3>Thanks!</h3>
+          <p>I'll get back to you within 24 to 48 hours.</p>
+        </div>
+      </form>
+    </div>
+  </main>
+  <script>
+  {
+    const FORM_URL = "https://helga-postmammary-nonmutably.ngrok-free.dev/webhook/netlify-form";
+    const EMAIL = "aymanel-gendy@hotmail.com";
+    const f = document.getElementById("intake"), fail = document.getElementById("fail"), other = document.getElementById("other");
+    document.getElementById("kinds").addEventListener("change", () => {
+      other.hidden = !document.querySelector('#kinds input[value="Not sure / Other"]:checked');
+    });
+    const picked = (box) => [...box.querySelectorAll("input:checked")].map((i) => i.value);
+    const check = (q) => {
+      q.classList.remove("bad"); q.querySelector(".err")?.remove();
+      let ok, msg = "This field is required";
+      if (q.hasAttribute("data-multi")) { ok = picked(q).length > 0; msg = "Pick at least one"; }
+      else {
+        const el = q.querySelector("input,select,textarea"); ok = el.value.trim() !== "";
+        if (ok && q.hasAttribute("data-email")) { ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()); msg = "Enter a valid email"; }
+      }
+      if (!ok) { q.classList.add("bad"); const p = document.createElement("span"); p.className = "err"; p.textContent = msg; q.appendChild(p); }
+      return ok;
+    };
+    f.addEventListener("change", (e) => { const q = e.target.closest("[data-req]"); if (q && q.classList.contains("bad")) check(q); });
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      fail.hidden = true;
+      const qs = [...f.querySelectorAll("[data-req]")], res = qs.map(check), first = qs.find((q, i) => !res[i]);
+      if (first) { first.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      if (f.querySelector('[name="company-website"]').value) { f.classList.add("done"); return; }
+      const body = new URLSearchParams();
+      body.set("form_name", "project-intake");
+      body.set("created_at", new Date().toISOString());
+      f.querySelectorAll("input[name],select[name],textarea[name]").forEach((el) => { if (el.name !== "company-website") body.set(el.name, el.value.trim()); });
+      f.querySelectorAll(".chips").forEach((box) => body.set(box.dataset.name, picked(box).join(", ")));
+      f.classList.add("busy");
+      try {
+        await fetch(FORM_URL, { method: "POST", mode: "no-cors", body });
+        f.classList.add("done");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch {
+        fail.innerHTML = "";
+        fail.append("The form couldn't be sent right now. Please email me at ");
+        const a = document.createElement("a"); a.href = "mailto:" + EMAIL; a.textContent = EMAIL; fail.append(a, ".");
+        fail.hidden = false;
+      } finally { f.classList.remove("busy"); }
+    });
+  }
+  </script>
+</body>
+</html>
