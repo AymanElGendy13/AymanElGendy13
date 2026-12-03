@@ -24,6 +24,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
       <span>Ayman</span>
     </a>
+    <span class="coverage" title="How much of the page you've covered"><i><b id="cov-bar"></b></i><em id="cov-num">0%</em></span>
     <nav aria-label="Main">
       <a href="#expertise">Expertise</a>
       <a href="#services">Services</a>
@@ -65,6 +66,10 @@
           </ul>
           <div class="progress"><div id="run-bar"></div></div>
           <p class="result" id="run-result"><b>5 passed</b> · 0 failed · ready to ship</p>
+          <div class="run-ctrl">
+            <button type="button" id="run-again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>Run again</button>
+            <button type="button" id="run-bug" class="warn"><svg aria-hidden="true"><use href="#bugsym"/></svg>Inject a bug</button>
+          </div>
         </div>
         <button class="bug" type="button" data-bug style="right:16px;bottom:-13px" aria-label="Squash a hidden bug"><svg aria-hidden="true"><use href="#bugsym"/></svg></button>
       </div>
@@ -74,14 +79,15 @@
     <section class="ribbon" aria-label="Tools I work with">
       <div class="track">
         <ul>
-          <li>Playwright</li><li>Cypress</li><li>Selenium</li><li>Postman</li><li>Rest Assured</li><li>JMeter</li><li>k6</li>
-          <li>Appium</li><li>Java</li><li>JavaScript</li><li>SQL</li><li>MySQL</li><li>C++</li><li>C</li>
+          <li tabindex="0" data-tip="Fast, reliable end-to-end tests across Chromium, Firefox and WebKit.">Playwright</li><li tabindex="0" data-tip="Developer-friendly UI tests with time-travel debugging.">Cypress</li><li tabindex="0" data-tip="Cross-browser automation for large, long-running suites.">Selenium</li><li tabindex="0" data-tip="Exploring APIs and building quick collections for teams.">Postman</li><li tabindex="0" data-tip="Readable API test suites in Java, wired into CI.">Rest Assured</li><li tabindex="0" data-tip="Load and stress tests with detailed reports.">JMeter</li><li tabindex="0" data-tip="Scriptable performance tests in JavaScript, made for CI.">k6</li>
+          <li tabindex="0" data-tip="Automated tests for Android and iOS apps.">Appium</li><li tabindex="0" data-tip="My main language for test frameworks.">Java</li><li tabindex="0" data-tip="For Playwright, Cypress and k6 scripts.">JavaScript</li><li tabindex="0" data-tip="Checking the data behind the screens.">SQL</li><li tabindex="0" data-tip="Verifying data in relational databases.">MySQL</li><li tabindex="0" data-tip="Strong programming foundations.">C++</li><li tabindex="0" data-tip="Low-level fundamentals.">C</li>
         </ul>
         <ul aria-hidden="true">
-          <li>Playwright</li><li>Cypress</li><li>Selenium</li><li>Postman</li><li>Rest Assured</li><li>JMeter</li><li>k6</li>
-          <li>Appium</li><li>Java</li><li>JavaScript</li><li>SQL</li><li>MySQL</li><li>C++</li><li>C</li>
+          <li data-tip="Fast, reliable end-to-end tests across Chromium, Firefox and WebKit.">Playwright</li><li data-tip="Developer-friendly UI tests with time-travel debugging.">Cypress</li><li data-tip="Cross-browser automation for large, long-running suites.">Selenium</li><li data-tip="Exploring APIs and building quick collections for teams.">Postman</li><li data-tip="Readable API test suites in Java, wired into CI.">Rest Assured</li><li data-tip="Load and stress tests with detailed reports.">JMeter</li><li data-tip="Scriptable performance tests in JavaScript, made for CI.">k6</li>
+          <li data-tip="Automated tests for Android and iOS apps.">Appium</li><li data-tip="My main language for test frameworks.">Java</li><li data-tip="For Playwright, Cypress and k6 scripts.">JavaScript</li><li data-tip="Checking the data behind the screens.">SQL</li><li data-tip="Verifying data in relational databases.">MySQL</li><li data-tip="Strong programming foundations.">C++</li><li data-tip="Low-level fundamentals.">C</li>
         </ul>
       </div>
+      <p class="tool-tip" id="tool-tip" aria-live="polite">Hover or tap a tool to see how I use it.</p>
     </section>
 
     <!-- EXPERTISE -->

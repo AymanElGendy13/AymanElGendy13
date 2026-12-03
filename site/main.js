@@ -55,26 +55,92 @@ const countIO = new IntersectionObserver((entries) => {
 }, { threshold: 0.6 });
 document.querySelectorAll("[data-count]").forEach((el) => countIO.observe(el));
 
-// Live test runner (loops)
+// Live test runner: loops on its own; visitors can re-run it or inject a bug
+const runner = document.querySelector(".runner");
 const items = [...document.querySelectorAll("#run-list li")];
 const bar = document.getElementById("run-bar"), state = document.getElementById("run-state"), result = document.getElementById("run-result");
+const btnAgain = document.getElementById("run-again"), btnBug = document.getElementById("run-bug");
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-async function runSuite() {
+let runId = 0, loopTimer = null;
+function setState(text, cls) { state.textContent = text; state.className = "state" + (cls ? " " + cls : ""); }
+async function runSuite(withBug = false, fixed = false) {
+  const id = ++runId; clearTimeout(loopTimer);
+  btnAgain.disabled = btnBug.disabled = true;
+  document.querySelectorAll(".fail-msg").forEach((m) => m.remove());
   items.forEach((li) => { li.className = ""; li.querySelector(".ms").textContent = ""; });
-  bar.style.width = "0"; result.classList.remove("show"); state.textContent = "running"; state.classList.remove("done");
-  await wait(500);
+  bar.style.width = "0"; result.classList.remove("show"); setState("running");
+  await wait(400); if (id !== runId) return;
+  let failed = false;
   for (let i = 0; i < items.length; i++) {
     const li = items[i];
     li.classList.add("active");
-    await wait(reduce ? 0 : 650);
-    li.classList.replace("active", "pass");
-    li.querySelector(".ms").textContent = li.dataset.ms + "ms";
+    await wait(reduce ? 0 : 600); if (id !== runId) return;
+    if (withBug && i === 2) {
+      li.classList.replace("active", "fail"); li.querySelector(".ms").textContent = "4920ms";
+      const msg = document.createElement("span"); msg.className = "fail-msg"; msg.textContent = "Expected under 2000ms. A slow query was found.";
+      li.appendChild(msg); runner.classList.remove("shake"); void runner.offsetWidth; runner.classList.add("shake");
+      failed = true;
+    } else {
+      li.classList.replace("active", "pass"); li.querySelector(".ms").textContent = li.dataset.ms + "ms";
+    }
     bar.style.width = ((i + 1) / items.length) * 100 + "%";
   }
-  state.textContent = "passed"; state.classList.add("done"); result.classList.add("show");
-  if (!reduce) { await wait(4200); runSuite(); }
+  if (failed) {
+    setState("1 failed", "bad");
+    result.innerHTML = '<b class="bad">1 failed</b> · 4 passed · bug caught before release';
+    result.classList.add("show");
+    await wait(2200); if (id !== runId) return;
+    setState("fixing…");
+    await wait(1100); if (id !== runId) return;
+    return runSuite(false, true);
+  }
+  setState("passed", "done");
+  result.innerHTML = fixed ? '<b>5 passed</b> · bug fixed and re-tested' : '<b>5 passed</b> · 0 failed · ready to ship';
+  result.classList.add("show");
+  btnAgain.disabled = btnBug.disabled = false;
+  if (!reduce) loopTimer = setTimeout(() => runSuite(false), 6000);
 }
+btnAgain.addEventListener("click", () => runSuite(false));
+btnBug.addEventListener("click", () => runSuite(true));
 runSuite();
+
+// Tool ribbon: show how each tool is used
+const tip = document.getElementById("tool-tip");
+const tipDefault = tip.textContent;
+document.querySelectorAll(".track li[data-tip]").forEach((li) => {
+  const show = () => { document.querySelectorAll(".track li.on").forEach((x) => x.classList.remove("on")); li.classList.add("on"); tip.innerHTML = ""; const b = document.createElement("b"); b.textContent = li.textContent + ": "; tip.append(b, li.dataset.tip); };
+  li.addEventListener("mouseenter", show); li.addEventListener("focus", show); li.addEventListener("click", show);
+});
+document.querySelector(".ribbon").addEventListener("mouseleave", () => { tip.textContent = tipDefault; document.querySelectorAll(".track li.on").forEach((x) => x.classList.remove("on")); });
+
+// Page "coverage" meter in the nav
+const covBar = document.getElementById("cov-bar"), covNum = document.getElementById("cov-num"), cov = document.querySelector(".coverage");
+let maxCov = 0;
+function updateCoverage() {
+  const h = document.documentElement.scrollHeight - innerHeight;
+  const pct = h > 0 ? Math.round((scrollY / h) * 100) : 100;
+  maxCov = Math.max(maxCov, Math.min(pct, 100));
+  covBar.style.width = maxCov + "%"; covNum.textContent = maxCov + "% covered";
+  cov.classList.toggle("full", maxCov >= 100);
+}
+addEventListener("scroll", updateCoverage, { passive: true }); updateCoverage();
+
+// 3D tilt on cards and magnetic main buttons (mouse only)
+if (!reduce && matchMedia("(pointer: fine)").matches) {
+  document.querySelectorAll(".tile, .svc").forEach((el) => {
+    el.classList.add("tilt");
+    const lift = el.classList.contains("svc") ? " translateY(-6px)" : "";
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      el.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)${lift}`;
+    });
+    el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+  });
+  document.querySelectorAll(".btn-accent").forEach((b) => {
+    b.addEventListener("pointermove", (e) => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px, ${(e.clientY - r.top - r.height / 2) * .3}px)`; });
+    b.addEventListener("pointerleave", () => { b.style.transform = ""; });
+  });
+}
 
 // Background glow follows the pointer; tiles get a spotlight
 window.addEventListener("pointermove", (e) => {

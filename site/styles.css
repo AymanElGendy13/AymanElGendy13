@@ -438,3 +438,39 @@ h3 { font: 700 21px/1.25 var(--head); letter-spacing: -.01em; margin: 0 0 8px; }
 .p2, .p2 em { animation-delay: .4s; } .p3, .p3 em { animation-delay: .8s; }
 @keyframes rise2 { 0% { opacity: 0; transform: translateY(14px); } 10%, 85% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; } }
 @keyframes ready { 0%, 22% { opacity: 0; transform: scale(.6); } 30%, 85% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; } }
+
+/* ---------- Runner controls + failure state ---------- */
+.run-ctrl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.run-ctrl button { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 9px; border: 1px solid var(--line-2); background: rgba(255,255,255,.03); color: var(--text); font: 500 12.5px var(--mono); cursor: pointer; transition: border-color .2s, background .2s, transform .2s; }
+.run-ctrl button:hover { border-color: var(--accent); background: rgba(62,224,127,.08); transform: translateY(-1px); }
+.run-ctrl button.warn:hover { border-color: var(--warn); background: rgba(245,183,74,.08); }
+.run-ctrl button:disabled { opacity: .4; pointer-events: none; }
+.run-ctrl svg { width: 14px; height: 14px; fill: var(--accent); }
+.run-ctrl .warn svg { width: 16px; height: 16px; }
+#run-list li.fail { opacity: 1; color: #ff8a8a; }
+li.fail .ic { border-color: #ff6b6b; background: #ff6b6b; animation: shake .4s; }
+li.fail .ic::before, li.fail .ic::after { content: ""; position: absolute; left: 6.5px; top: 2.5px; width: 2px; height: 9px; background: var(--bg); transform: rotate(45deg); }
+li.fail .ic::after { transform: rotate(-45deg); border: 0; }
+.fail-msg { grid-column: 2 / -1; font-size: 12px; color: #ff8a8a; opacity: .85; }
+.state.bad { background: rgba(255,107,107,.14); color: #ff8a8a; }
+.result b.bad { color: #ff8a8a; }
+.runner.shake { animation: shake .45s; }
+@keyframes shake { 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); } }
+
+/* ---------- Tool tips under the ribbon ---------- */
+.track li { cursor: help; outline: none; }
+.track li:focus-visible, .track li.on { color: var(--text); border-color: var(--accent); background: rgba(62,224,127,.08); }
+.tool-tip { margin: 16px auto 0; padding: 0 16px; max-width: 640px; text-align: center; color: var(--muted); font-size: 15px; min-height: 1.6em; transition: opacity .25s; }
+.tool-tip b { color: var(--accent); font-weight: 600; }
+
+/* ---------- Coverage meter in nav ---------- */
+.coverage { display: none; align-items: center; gap: 8px; font: 500 12px var(--mono); color: var(--muted); }
+.coverage i { width: 54px; height: 5px; border-radius: 9px; background: rgba(255,255,255,.08); overflow: hidden; }
+.coverage b { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.coverage em { font-style: normal; min-width: 8.5em; }
+.coverage.full em { color: var(--accent); }
+@media (min-width: 420px) { .coverage { display: inline-flex; } }
+@media (min-width: 760px) and (max-width: 980px) { .coverage { display: none; } }
+
+/* ---------- Tilt ---------- */
+.tilt { transform-style: preserve-3d; will-change: transform; }
