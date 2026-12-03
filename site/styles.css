@@ -397,3 +397,17 @@ h3 { font: 700 21px/1.25 var(--head); letter-spacing: -.01em; margin: 0 0 8px; }
 
 /* ---------- Free badge ---------- */
 .free { position: absolute; top: 24px; right: 24px; padding: 5px 12px; border-radius: 999px; font: 600 13px var(--sans); color: var(--accent-ink); background: var(--accent); box-shadow: 0 6px 24px -6px rgba(62,224,127,.6); }
+
+/* ---------- CV download modal ---------- */
+.modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: rgba(5,7,6,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: fadein .25s ease; }
+.modal[hidden] { display: none; }
+.modal-card { position: relative; width: min(440px, 100%); padding: 32px 28px 28px; border-radius: 22px; background: var(--card); border: 1px solid var(--line-2); box-shadow: 0 40px 100px rgba(0,0,0,.6); animation: rise .35s var(--ease); }
+.modal-card form, .cv-ready { display: grid; gap: 14px; }
+.modal-card h3 { font-size: 26px; margin: 0; }
+.modal-sub { color: var(--muted); margin: -6px 0 6px; }
+.fld small { color: var(--muted); font: 400 13px var(--sans); }
+.modal-x { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line-2); background: none; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; }
+.modal-x:hover { color: var(--text); }
+@keyframes fadein { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+.modal-card form[hidden], .cv-ready[hidden] { display: none; }

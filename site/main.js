@@ -10,9 +10,25 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 // Email + CV links
 document.getElementById("mail-link").href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Service request");
-const cv = document.getElementById("cv-link");
-if (CV_URL) cv.href = CV_URL;
-else { cv.setAttribute("aria-disabled", "true"); cv.removeAttribute("href"); cv.title = "CV link coming soon"; }
+
+// CV download: ask for name/email first (Netlify emails Ayman who and when), then open the CV
+const cvModal = document.getElementById("cv-modal"), cvForm = document.getElementById("cv-form"), cvReady = document.getElementById("cv-ready");
+const openCv = () => { cvModal.hidden = false; cvForm.querySelector("input[name=name]").focus(); };
+const closeCv = () => { cvModal.hidden = true; };
+document.getElementById("cv-link").addEventListener("click", openCv);
+document.getElementById("cv-close").addEventListener("click", closeCv);
+cvModal.addEventListener("click", (e) => { if (e.target === cvModal) closeCv(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !cvModal.hidden) closeCv(); });
+cvForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  try {
+    await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(cvForm)).toString() });
+  } catch {}
+  cvForm.hidden = true; cvReady.hidden = false;
+  const open = document.getElementById("cv-open");
+  if (CV_URL) { open.href = CV_URL; }
+  else { open.removeAttribute("href"); open.setAttribute("aria-disabled", "true"); document.getElementById("cv-ready-text").textContent = "The CV link is being added. I'll email you a copy."; }
+});
 
 // Scroll reveal with stagger inside each group
 const groups = new Map();

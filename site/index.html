@@ -43,7 +43,7 @@
         <p class="sub reveal">I build automated tests for web apps, APIs, performance and mobile, so your team can ship without the 2&nbsp;a.m. surprises.</p>
         <div class="cta reveal">
           <a class="btn btn-accent" href="#services">See my services <span class="arrow">→</span></a>
-          <a class="btn btn-ghost" id="cv-link" href="#" target="_blank" rel="noopener">Download CV</a>
+          <button class="btn btn-ghost" id="cv-link" type="button">Download CV</button>
         </div>
       </div>
 
@@ -304,6 +304,28 @@
 
   <div class="hunt" id="hunt" title="Find and click the bugs hidden on this page"><svg aria-hidden="true"><use href="#bugsym"/></svg><span>Bugs found <b id="bug-count">0/5</b></span></div>
   <div class="toast" id="toast" role="status"><h3>All 5 bugs squashed!</h3><p>You'd make a good tester. Imagine what I'd find in your app.</p><a class="btn btn-accent" href="#contact" id="toast-go">Let's talk <span class="arrow">→</span></a></div>
+
+  <!-- CV download: asks who is downloading, Netlify emails Ayman each time -->
+  <div class="modal" id="cv-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="cv-title">
+      <button class="modal-x" type="button" id="cv-close" aria-label="Close">×</button>
+      <form id="cv-form" name="cv-download" method="POST" data-netlify="true" netlify-honeypot="company-website">
+        <input type="hidden" name="form-name" value="cv-download">
+        <p class="hp"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
+        <h3 id="cv-title">Get my CV</h3>
+        <p class="modal-sub">Tell me who you are and the download starts right away.</p>
+        <label class="fld"><span>Your name</span><input name="name" type="text" autocomplete="name" placeholder="Your name" required></label>
+        <label class="fld"><span>Work email</span><input name="email" type="email" autocomplete="email" placeholder="you@company.com" required></label>
+        <label class="fld"><span>Company <small>optional</small></span><input name="company" type="text" autocomplete="organization" placeholder="Where you work"></label>
+        <button class="btn btn-accent btn-wide" type="submit">Get the CV <span class="arrow">→</span></button>
+      </form>
+      <div class="cv-ready" id="cv-ready" hidden>
+        <h3>Thanks! Here it is.</h3>
+        <p class="modal-sub" id="cv-ready-text">Your copy is ready.</p>
+        <a class="btn btn-accent btn-wide" id="cv-open" href="#" target="_blank" rel="noopener">Open CV <span class="arrow">↗</span></a>
+      </div>
+    </div>
+  </div>
 
   <script src="main.js"></script>
 </body>
