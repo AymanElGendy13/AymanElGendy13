@@ -90,6 +90,16 @@ document.querySelectorAll(".svc-go").forEach((b) => b.addEventListener("click", 
   select.classList.remove("flash"); void select.offsetWidth; select.classList.add("flash");
 }));
 
+// Change the details hint when someone shares a job
+const details = document.getElementById("f-details");
+const hint = details.placeholder;
+select.addEventListener("change", () => {
+  const job = select.value === "Job opportunity";
+  details.placeholder = job ? "The role, the company, and a link to the job post if you have one." : hint;
+  document.getElementById("details-label").textContent = job ? "Tell me about the role" : "What are we testing?";
+});
+document.querySelectorAll(".svc-go").forEach((b) => b.addEventListener("click", () => select.dispatchEvent(new Event("change"))));
+
 // Submit to Netlify without leaving the page; falls back to normal submit
 const form = document.getElementById("req-form");
 form.addEventListener("submit", async (e) => {

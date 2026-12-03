@@ -375,3 +375,20 @@ h3 { font: 700 21px/1.25 var(--head); letter-spacing: -.01em; margin: 0 0 8px; }
 .toast p { color: var(--muted); margin: 0 0 16px; }
 .spark { position: fixed; z-index: 40; width: 8px; height: 8px; border-radius: 2px; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .bug { animation: none; } }
+
+/* ---------- Vacancy card ---------- */
+.svc-job { grid-column: 1 / -1; background: linear-gradient(120deg, rgba(43,196,196,.12), rgba(62,224,127,.05) 55%, var(--card)); border-color: rgba(43,196,196,.3); }
+.svc-job .svc-go.btn { margin-top: 0; padding: 13px 22px; border: 1px solid var(--line-2); color: var(--text); }
+.svc-job .job-copy p { margin-bottom: 20px; }
+@media (min-width: 760px) {
+  .svc-job { flex-direction: row; align-items: center; gap: 24px; }
+  .svc-job .svc-ic { margin-bottom: 0; }
+  .svc-job .job-copy { flex: 1; }
+  .svc-job .job-copy p { margin-bottom: 0; }
+  .svc-job .svc-go.btn { flex: none; }
+}
+
+/* ---------- Friendlier form labels ---------- */
+.fld > span { font: 600 15px var(--head); color: var(--text); display: flex; align-items: center; gap: 8px; }
+.fld > span::before { content: "›"; font: 500 16px var(--mono); color: var(--accent); }
+.fld input::placeholder, .fld textarea::placeholder { color: #5f6a64; }
