@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ayman El-Gendy · QA Automation Engineer</title>
-  <meta name="description" content="Ayman El-Gendy, QA Automation Engineer. Automated testing for web, APIs, performance and mobile. Request a service or get in touch.">
+  <title>Ayman El-Gendy · Senior Software Test Automation Engineer</title>
+  <meta name="description" content="Ayman El-Gendy, Senior Software Test Automation Engineer. Automated testing for web, APIs, performance and mobile. Request a service or get in touch.">
   <meta name="theme-color" content="#0a0c0b">
-  <meta property="og:title" content="Ayman El-Gendy · QA Automation Engineer">
-  <meta property="og:description" content="I make sure your software works, so your team can ship with confidence.">
+  <meta property="og:title" content="Ayman El-Gendy · Senior Software Test Automation Engineer">
+  <meta property="og:description" content="I find the bugs before your users do.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bugsym" viewBox="0 0 32 32"><g stroke="#f5b74a" stroke-width="2" stroke-linecap="round" fill="none"><path d="M10 12L5 9M22 12l5-3M9 18H4M23 18h5M10 24l-4 3M22 24l4 3M13 7l-2-3M19 7l2-3"/></g><ellipse cx="16" cy="18" rx="7" ry="9" fill="#f5b74a"/><path d="M16 10v17" stroke="#0a0c0b" stroke-width="1.6"/><circle cx="16" cy="9" r="4" fill="#d9952a"/></symbol></svg>
   <div class="bg" aria-hidden="true"><div class="grid"></div><div class="glow"></div></div>
 
   <!-- Floating nav -->
@@ -37,24 +38,17 @@
     <section class="hero wrap">
       <div class="hero-copy">
         <p class="badge reveal"><span class="dot"></span>Available for freelance projects</p>
-        <h1 class="reveal">
-          I make sure your software
-          <span class="rotator" aria-live="polite"><span class="rot-word">works.</span></span>
-        </h1>
-        <p class="sub reveal">I'm <strong>Ayman El-Gendy</strong>, a QA Automation Engineer. I build automated tests for web apps, APIs, performance and mobile, so your team can release with confidence.</p>
+        <div class="me reveal"><div class="avatar" aria-label="Photo placeholder">AE</div><div><b>Ayman El-Gendy</b><span>Senior Software Test Automation Engineer</span></div></div>
+        <h1 class="reveal">I find the bugs <span class="grad">before your users do.</span></h1>
+        <p class="sub reveal">I build automated tests for web apps, APIs, performance and mobile, so your team can ship without the 2&nbsp;a.m. surprises.</p>
         <div class="cta reveal">
           <a class="btn btn-accent" href="#services">See my services <span class="arrow">→</span></a>
           <a class="btn btn-ghost" id="cv-link" href="#" target="_blank" rel="noopener">Download CV</a>
         </div>
-        <ul class="mini-stats reveal">
-          <li><b data-count="4">0</b><span>testing areas</span></li>
-          <li><b data-count="14">0</b><span>tools I use daily</span></li>
-          <li><b>CI</b><span>tests run on every change</span></li>
-        </ul>
       </div>
 
       <!-- Live test runner -->
-      <div class="runner reveal" aria-label="Animated test run showing Ayman's testing areas passing">
+      <div class="runner reveal" style="position:relative;overflow:visible" aria-label="Animated test run showing Ayman's testing areas passing">
         <div class="runner-top">
           <span class="dots"><i></i><i></i><i></i></span>
           <span class="file">ayman.spec.ts</span>
@@ -72,6 +66,7 @@
           <div class="progress"><div id="run-bar"></div></div>
           <p class="result" id="run-result"><b>5 passed</b> · 0 failed · ready to ship</p>
         </div>
+        <button class="bug" type="button" data-bug style="right:16px;bottom:-13px" aria-label="Squash a hidden bug"><svg aria-hidden="true"><use href="#bugsym"/></svg></button>
       </div>
     </section>
 
@@ -123,6 +118,7 @@
             <div class="req"><b class="m put">PUT</b> /api/cart/7 <span class="st">200</span></div>
             <div class="req"><b class="m del">DEL</b> /api/session <span class="st">204</span></div>
           </div>
+          <button class="bug" type="button" data-bug style="right:18px;top:18px" aria-label="Squash a hidden bug"><svg aria-hidden="true"><use href="#bugsym"/></svg></button>
           <h3>API testing</h3>
           <p>Functional, contract and edge-case tests for your REST services, running in your pipeline.</p>
           <p class="tags">Postman · Rest Assured</p>
@@ -166,7 +162,7 @@
     <section id="services" class="section wrap">
       <div class="head reveal">
         <p class="kicker">Services</p>
-        <h2>How I can help <span class="hl">your team.</span></h2>
+        <h2>How I can help <span class="hl">your team.</span> <button class="bug" type="button" data-bug style="position:relative;vertical-align:middle" aria-label="Squash a hidden bug"><svg aria-hidden="true"><use href="#bugsym"/></svg></button></h2>
       </div>
 
       <div class="services">
@@ -223,7 +219,8 @@
 
     <!-- CONTACT / REQUEST -->
     <section id="contact" class="section wrap">
-      <div class="contact reveal">
+      <div class="contact reveal" style="position:relative">
+        <button class="bug" type="button" data-bug style="left:20px;bottom:-13px" aria-label="Squash a hidden bug"><svg aria-hidden="true"><use href="#bugsym"/></svg></button>
         <div class="contact-copy">
           <p class="kicker">Request a service</p>
           <h2>Let's make your next release <span class="hl">boring.</span></h2>
@@ -271,8 +268,11 @@
 
   <footer class="foot wrap">
     <p>© <span id="year">2026</span> Ayman El-Gendy</p>
-    <p class="mono"><span class="dot"></span>All checks passed</p>
+    <p class="mono"><span class="dot"></span>All checks passed <button class="bug" type="button" data-bug style="position:relative;width:20px;height:20px;vertical-align:middle" aria-label="Squash a hidden bug"><svg aria-hidden="true"><use href="#bugsym"/></svg></button></p>
   </footer>
+
+  <div class="hunt" id="hunt" title="Find and click the bugs hidden on this page"><svg aria-hidden="true"><use href="#bugsym"/></svg><span>Bugs found <b id="bug-count">0/5</b></span></div>
+  <div class="toast" id="toast" role="status"><h3>All 5 bugs squashed!</h3><p>You'd make a good tester. Imagine what I'd find in your app.</p><a class="btn btn-accent" href="#contact" id="toast-go">Let's talk <span class="arrow">→</span></a></div>
 
   <script src="main.js"></script>
 </body>

@@ -27,20 +27,6 @@ const revealIO = new IntersectionObserver((entries) => {
 }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
 document.querySelectorAll(".reveal, .steps").forEach((el) => revealIO.observe(el));
 
-// Rotating word in the headline
-const words = ["works.", "scales.", "ships.", "is fast.", "delights."];
-const rot = document.querySelector(".rot-word");
-let wi = 0;
-if (!reduce) setInterval(() => {
-  rot.classList.add("out");
-  setTimeout(() => {
-    wi = (wi + 1) % words.length;
-    rot.textContent = words[wi];
-    rot.classList.remove("out"); rot.classList.add("pre");
-    void rot.offsetWidth;
-    rot.classList.remove("pre");
-  }, 450);
-}, 2600);
 
 // Count-up stats
 const countIO = new IntersectionObserver((entries) => {
@@ -124,3 +110,33 @@ form.addEventListener("submit", async (e) => {
     form.classList.remove("busy");
   }
 });
+
+// Bug hunt: 5 bugs hidden on the page
+const bugs = [...document.querySelectorAll("[data-bug]")];
+const bugCount = document.getElementById("bug-count"), hunt = document.getElementById("hunt"), toast = document.getElementById("toast");
+let found = 0;
+bugCount.textContent = "0/" + bugs.length;
+function burst(x, y, n, colors) {
+  if (reduce) return;
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement("i");
+    s.className = "spark"; s.style.left = x + "px"; s.style.top = y + "px"; s.style.background = colors[i % colors.length];
+    document.body.appendChild(s);
+    const a = Math.random() * Math.PI * 2, d = 40 + Math.random() * (n > 20 ? 220 : 60);
+    s.animate([{ transform: "translate(0,0)", opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d + (n > 20 ? 120 : 20)}px) rotate(${Math.random() * 540}deg)`, opacity: 0 }],
+      { duration: 900 + Math.random() * 700, easing: "cubic-bezier(.2,.8,.2,1)" }).onfinish = () => s.remove();
+  }
+}
+bugs.forEach((b) => b.addEventListener("click", (e) => {
+  e.preventDefault(); e.stopPropagation();
+  if (b.classList.contains("squashed")) return;
+  b.classList.add("squashed"); found++;
+  bugCount.textContent = found + "/" + bugs.length;
+  hunt.classList.add("bump"); setTimeout(() => hunt.classList.remove("bump"), 300);
+  const r = b.getBoundingClientRect(); burst(r.left + 13, r.top + 13, 10, ["#f5b74a", "#3ee07f"]);
+  if (found === bugs.length) {
+    hunt.classList.add("win"); toast.classList.add("show");
+    burst(innerWidth / 2, innerHeight - 160, 60, ["#3ee07f", "#2bc4c4", "#f5b74a", "#eef2ef"]);
+  }
+}));
+document.getElementById("toast-go").addEventListener("click", () => toast.classList.remove("show"));
