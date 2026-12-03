@@ -1,0 +1,868 @@
+{
+  "name": "Website leads: proposal, intake and AI quote",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Part 1: website forms\nNetlify sends every website form here (Notifications > HTTP POST request > New form submission).\n- CV download: emails you who downloaded it\n- Testing request: AI writes one personal line, the proposal goes to the client, you get a copy\n- Job offer, career session, hiring, AI automation, something else: emails you only",
+        "width": 520,
+        "height": 200
+      },
+      "id": "8a620762-30a8-4935-a30c-f738030428e5",
+      "name": "Note 0",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "netlify-form",
+        "options": {}
+      },
+      "id": "b23d2259-01d8-468c-993f-1e8909cc2739",
+      "name": "Website form (Netlify)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "d0c836ba-4447-465d-9e73-f9a99e75cdb7"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "df9ff11b-59b0-45ac-aa00-e8155c8a3ecd",
+                    "leftValue": "={{ $json.body.form_name }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "cv-download"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "CV download"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "ac10b813-9c56-4d18-9cfc-e60ac196510d",
+                    "leftValue": "={{ [\"Test Automation Setup\", \"API Test Suite\", \"Performance Check\", \"Mobile App Testing\", \"QA Consultancy\"].includes($json.body.data.service) }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Testing request"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Other request"
+        }
+      },
+      "id": "c91a25a0-9549-4457-a1a0-13cc22df00bb",
+      "name": "Which form?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $env.SENDER_NAME }} <{{ $env.SENDER_EMAIL }}>",
+        "toEmail": "aymanel-gendy@hotmail.com",
+        "subject": "=CV downloaded by {{ $json.body.data.name }}",
+        "emailFormat": "html",
+        "html": "=<p><b>{{ $json.body.data.name }}</b> downloaded your CV.</p><p>Email: {{ $json.body.data.email }}<br>Company: {{ $json.body.data.company || '-' }}<br>Time: {{ $json.body.created_at }}</p>",
+        "options": {
+          "appendAttribution": false,
+          "replyTo": "aymanel-gendy@hotmail.com"
+        }
+      },
+      "id": "ca844b6d-bde5-4592-be7f-fdbe7bf0a097",
+      "name": "Email me: CV downloaded",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        520,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Service: {{ $json.body.data.service }}\nWhat the client wrote: {{ $json.body.data.details }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You write ONE friendly sentence (max 25 words) for a QA engineer's reply email, showing he read the client's request. Mention their product or goal in plain words. No greeting, no sign-off, no prices, no promises about dates, no emoji. Output only the sentence."
+            }
+          ]
+        }
+      },
+      "id": "31786282-f3b1-40b9-a137-e4bd7b8a99c1",
+      "name": "AI: personal line",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.5,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "id": "d1107963-8dcd-41ac-a074-edfabcf2110e",
+      "name": "Groq AI (line)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        520,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $env.SENDER_NAME }} <{{ $env.SENDER_EMAIL }}>",
+        "toEmail": "={{ $('Website form (Netlify)').item.json.body.data.email }}",
+        "subject": "=Your {{ $('Website form (Netlify)').item.json.body.data.service }} request, next steps",
+        "emailFormat": "html",
+        "html": "=<p>Hi {{ $('Website form (Netlify)').item.json.body.data.name.split(' ')[0] }},</p><p>Thanks for reaching out about {{ $('Website form (Netlify)').item.json.body.data.service }}. {{ $json.text.trim() }}</p><p>I'm Ayman ElGendy, a Senior Software Test Automation Engineer and an ISTQB certified tester. I help teams ship reliable software, whatever the industry or the platform.</p><p><b>What I can cover for you:</b></p><ul><li>Functional and regression testing for web, mobile and desktop</li><li>API testing</li><li>Test automation with Playwright and Appium</li><li>Performance testing with JMeter and k6</li><li>Clear bug reports with evidence, plus a final test summary</li></ul><p><b>How we'd work together:</b></p><ol><li>You fill in a short form so I understand your scope (about 2 minutes).</li><li>Within 24 to 48 hours you get a test plan, an estimate and a timeline.</li><li>I test and send you regular progress updates.</li><li>You get a final report with the bugs found, their severity, and my recommendations.</li></ol><p>Here is the form: <a href=\"{{ $env.WEBHOOK_URL }}form/project-intake\">{{ $env.WEBHOOK_URL }}form/project-intake</a></p><p>Once you've filled in the form, if you'd like a quick call, we can schedule one. Just let me know.</p><p>Best regards,<br>Ayman ElGendy<br>Senior Software Test Automation Engineer</p>",
+        "options": {
+          "appendAttribution": false,
+          "replyTo": "aymanel-gendy@hotmail.com"
+        }
+      },
+      "id": "9099eaa7-b6de-40a0-91e9-57b216dc40a2",
+      "name": "Send proposal to client",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        800,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $env.SENDER_NAME }} <{{ $env.SENDER_EMAIL }}>",
+        "toEmail": "aymanel-gendy@hotmail.com",
+        "subject": "=Proposal sent to {{ $('Website form (Netlify)').item.json.body.data.name }} ({{ $('Website form (Netlify)').item.json.body.data.service }})",
+        "emailFormat": "html",
+        "html": "=<p><b>{{ $('Website form (Netlify)').item.json.body.data.name }}</b> ({{ $('Website form (Netlify)').item.json.body.data.email }}) asked for <b>{{ $('Website form (Netlify)').item.json.body.data.service }}</b>.</p><p>{{ $('Website form (Netlify)').item.json.body.data.details }}</p><p>The proposal with the intake form link was sent automatically.</p>",
+        "options": {
+          "appendAttribution": false,
+          "replyTo": "aymanel-gendy@hotmail.com"
+        }
+      },
+      "id": "1fe0f1d7-5ea7-4224-8eb1-6ab8e30aef64",
+      "name": "Email me: proposal sent",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1060,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $env.SENDER_NAME }} <{{ $env.SENDER_EMAIL }}>",
+        "toEmail": "aymanel-gendy@hotmail.com",
+        "subject": "=Website: {{ $json.body.data.service }} from {{ $json.body.data.name }}",
+        "emailFormat": "html",
+        "html": "=<p><b>{{ $json.body.data.name }}</b> ({{ $json.body.data.email }})</p><p>Service: {{ $json.body.data.service }}</p><p>{{ $json.body.data.details }}</p><p>Reply to them directly.</p>",
+        "options": {
+          "appendAttribution": false,
+          "replyTo": "aymanel-gendy@hotmail.com"
+        }
+      },
+      "id": "2b47f553-938e-46da-b551-03230cb0191f",
+      "name": "Email me: new message",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        520,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Part 2: intake form\nn8n hosts this form. The proposal email links to it automatically.\nAI sizes the project and drafts a reply, the lead goes in your sheet, and you approve by email before anything goes to the client.",
+        "width": 520,
+        "height": 200
+      },
+      "id": "0ef38303-d22a-4db8-b62a-05d0913d945d",
+      "name": "Note 9",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "formTitle": "Tell me about your project",
+        "formDescription": "About 2 minutes. I'll reply within 24 to 48 hours with a test plan, an estimate and a timeline. Ayman ElGendy",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Your name",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "WhatsApp number",
+              "fieldType": "text",
+              "requiredField": false
+            },
+            {
+              "fieldLabel": "Company or product name",
+              "fieldType": "text",
+              "requiredField": false
+            },
+            {
+              "fieldLabel": "What needs testing?",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Web"
+                  },
+                  {
+                    "option": "Android"
+                  },
+                  {
+                    "option": "iOS"
+                  },
+                  {
+                    "option": "Windows desktop"
+                  },
+                  {
+                    "option": "API"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              },
+              "multiselect": true
+            },
+            {
+              "fieldLabel": "Describe the product in 2 or 3 lines",
+              "fieldType": "textarea",
+              "requiredField": true,
+              "placeholder": "What it does, who uses it, and a link if you have one"
+            },
+            {
+              "fieldLabel": "What kind of testing do you need?",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Functional"
+                  },
+                  {
+                    "option": "Regression"
+                  },
+                  {
+                    "option": "Automation"
+                  },
+                  {
+                    "option": "API"
+                  },
+                  {
+                    "option": "Performance"
+                  },
+                  {
+                    "option": "Not sure / Other"
+                  }
+                ]
+              },
+              "multiselect": true
+            },
+            {
+              "fieldLabel": "Not sure, or need something else? Tell me what you need",
+              "fieldType": "textarea",
+              "requiredField": false,
+              "placeholder": "Only if you picked Not sure / Other"
+            },
+            {
+              "fieldLabel": "Do you have requirements or test cases?",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes"
+                  },
+                  {
+                    "option": "Partly"
+                  },
+                  {
+                    "option": "No"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Can you give me a test environment and test accounts?",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes"
+                  },
+                  {
+                    "option": "No"
+                  },
+                  {
+                    "option": "Need help setting one up"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Tech stack",
+              "fieldType": "text",
+              "requiredField": false,
+              "placeholder": "For example React, .NET, Flutter"
+            },
+            {
+              "fieldLabel": "When do you need it done?",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Within 1 week"
+                  },
+                  {
+                    "option": "Within 2 weeks"
+                  },
+                  {
+                    "option": "Within a month"
+                  },
+                  {
+                    "option": "Flexible"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Your budget in EGP",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Anything else?",
+              "fieldType": "textarea",
+              "requiredField": false
+            },
+            {
+              "fieldLabel": "Files (optional)",
+              "fieldType": "file",
+              "requiredField": false,
+              "multipleFiles": true
+            }
+          ]
+        },
+        "responseMode": "onReceived",
+        "options": {
+          "appendAttribution": false,
+          "respondWithOptions": {
+            "values": {
+              "formSubmittedText": "Thanks! I'll get back to you within 24 to 48 hours."
+            }
+          }
+        }
+      },
+      "id": "ad8e6db8-889a-4488-b71b-51866d654eb3",
+      "name": "Project intake form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        760
+      ],
+      "webhookId": "758305dc-bc6d-4a89-9561-4159732093a6"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"summary\": \"Two-line summary of the project\",\n  \"complexity\": \"Low\",\n  \"estimated_hours\": 24,\n  \"quote_range\": \"12,000 to 15,000 EGP\",\n  \"missing_info\": [\n    \"Test accounts\",\n    \"Target devices\"\n  ],\n  \"test_plan\": [\n    \"Smoke test of core flows\",\n    \"Regression of checkout\",\n    \"Bug report and summary\"\n  ],\n  \"reply_subject\": \"Your test plan and estimate\",\n  \"reply_html\": \"<p>Hi Sam,</p><p>...</p>\"\n}"
+      },
+      "id": "778fc07a-e458-482e-86cb-055b54d0d438",
+      "name": "Reply format",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        420,
+        980
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Intake form answers:\n{{ JSON.stringify($json, null, 2) }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You help Ayman ElGendy, a Senior Software Test Automation Engineer (ISTQB certified; Playwright, Appium, Postman, Rest Assured, JMeter, k6; works across all industries), size a client's testing project from an intake form.\nReturn JSON only, matching the format.\n- complexity: Low, Medium or High.\n- estimated_hours: a realistic total number of hours.\n- quote_range: in Egyptian pounds (EGP), written like \"12,000 to 15,000 EGP\". Use the client's stated budget as the anchor. If it is too low for the full scope, keep the quote near their budget and suggest a smaller scope in reply_html, and say so in summary.\n- If the client picked Not sure / Other, read their free-text answer and suggest the testing types that fit.\n- missing_info: what Ayman still needs before he can start.\n- test_plan: 3 to 6 short steps.\n- reply_html: a short, warm email in simple HTML from Ayman to the client: thank them, restate the scope in one line, list the test plan, give the timeline and the quote range, ask for the missing info, and end with \"Best regards, Ayman ElGendy\". No emoji, no invented facts about Ayman."
+            }
+          ]
+        }
+      },
+      "id": "b9084ce5-85c3-419c-943c-d00387fd9b43",
+      "name": "AI: size the project",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.5,
+      "position": [
+        260,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "id": "7557bb6e-3577-44c7-8261-2bc2bfb86e89",
+      "name": "Groq AI (sizing)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        200,
+        980
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c2b63208-1cd6-41f0-b7b6-174cb2d58f9f",
+              "name": "Date",
+              "value": "={{ $now.toFormat('yyyy-MM-dd HH:mm') }}",
+              "type": "string"
+            },
+            {
+              "id": "4d990d36-e506-45b9-bda8-dc5f5d293d77",
+              "name": "Name",
+              "value": "={{ $('Project intake form').item.json['Your name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "29d3572d-9c8a-4d3f-868b-4a68edee0219",
+              "name": "Email",
+              "value": "={{ $('Project intake form').item.json.Email }}",
+              "type": "string"
+            },
+            {
+              "id": "f40fcbe0-0445-41db-bda7-2beadd7bffc6",
+              "name": "WhatsApp",
+              "value": "={{ $('Project intake form').item.json['WhatsApp number'] }}",
+              "type": "string"
+            },
+            {
+              "id": "a127b441-1bea-4cab-9c61-63f191dd5130",
+              "name": "Company",
+              "value": "={{ $('Project intake form').item.json['Company or product name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "e2d5febc-3fa1-4f71-88ad-15829c7c7d39",
+              "name": "Platforms",
+              "value": "={{ [].concat($('Project intake form').item.json['What needs testing?']).join(', ') }}",
+              "type": "string"
+            },
+            {
+              "id": "b2be6735-e54e-47ac-a0da-f91558688656",
+              "name": "Testing",
+              "value": "={{ [].concat($('Project intake form').item.json['What kind of testing do you need?']).join(', ') }}",
+              "type": "string"
+            },
+            {
+              "id": "8479639c-5822-49c4-af1a-da52ad54c680",
+              "name": "Deadline",
+              "value": "={{ $('Project intake form').item.json['When do you need it done?'] }}",
+              "type": "string"
+            },
+            {
+              "id": "4f98bcdb-bf67-4002-a63e-c7ba8b65458c",
+              "name": "Budget (EGP)",
+              "value": "={{ $('Project intake form').item.json['Your budget in EGP'] }}",
+              "type": "string"
+            },
+            {
+              "id": "ee490364-ac45-48ba-a1cd-f19c4c92dd74",
+              "name": "Other needs",
+              "value": "={{ $('Project intake form').item.json['Not sure, or need something else? Tell me what you need'] }}",
+              "type": "string"
+            },
+            {
+              "id": "1304f613-01c8-4fcc-97e7-6a819c3532bb",
+              "name": "Complexity",
+              "value": "={{ $json.output.complexity }}",
+              "type": "string"
+            },
+            {
+              "id": "7a126523-af79-43fa-aaeb-5a085ef6c6ea",
+              "name": "Hours",
+              "value": "={{ $json.output.estimated_hours }}",
+              "type": "string"
+            },
+            {
+              "id": "7ae0d434-7f8f-4277-882d-65151792c113",
+              "name": "Quote",
+              "value": "={{ $json.output.quote_range }}",
+              "type": "string"
+            },
+            {
+              "id": "2d0ab364-f8be-4afa-b743-5ef7ed783d1a",
+              "name": "Missing info",
+              "value": "={{ ($json.output.missing_info || []).join('; ') }}",
+              "type": "string"
+            },
+            {
+              "id": "67f1253c-e13a-4d35-9622-364bf67055d6",
+              "name": "Status",
+              "value": "Waiting for approval",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8888fdcf-4e48-4149-8104-4bed066a8e62",
+      "name": "Lead row",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        560,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "={{ $env.LEADS_SHEET_URL }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "aad09921-40de-42ce-9784-1509740b044b",
+      "name": "Save lead to sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        780,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "fromEmail": "={{ $env.SENDER_NAME }} <{{ $env.SENDER_EMAIL }}>",
+        "toEmail": "aymanel-gendy@hotmail.com",
+        "subject": "=Approve reply to {{ $('Project intake form').item.json['Your name'] }}? {{ $('AI: size the project').item.json.output.quote_range }}",
+        "message": "=New project from {{ $('Project intake form').item.json['Your name'] }} ({{ $('Project intake form').item.json.Email }})\n\nSummary: {{ $('AI: size the project').item.json.output.summary }}\nComplexity: {{ $('AI: size the project').item.json.output.complexity }}, about {{ $('AI: size the project').item.json.output.estimated_hours }} hours\nQuote: {{ $('AI: size the project').item.json.output.quote_range }} (their budget: {{ $('Project intake form').item.json['Your budget in EGP'] }} EGP)\nMissing: {{ ($('AI: size the project').item.json.output.missing_info || []).join(', ') }}\n\nDraft reply below. Approve to send it as is. Decline and reply to the client yourself if it needs changes.\n\n{{ $('AI: size the project').item.json.output.reply_html.replace(/<[^>]+>/g, '\\n').replace(/\\n+/g, '\\n') }}",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Send it",
+            "disapproveLabel": "I'll reply myself"
+          }
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "2b9e1bb0-3cb9-484d-9ef3-6eae74b24169",
+      "name": "Ask me to approve",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1000,
+        760
+      ],
+      "webhookId": "7673881e-b205-44a7-845b-3c2154f077db"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "54fd5527-0156-4125-baf2-cbdf3400f1f6",
+              "leftValue": "={{ $json.data.approved }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "5ace568f-4e9c-4fe7-b26e-2961de2d7ad8",
+      "name": "Approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1220,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $env.SENDER_NAME }} <{{ $env.SENDER_EMAIL }}>",
+        "toEmail": "={{ $('Project intake form').item.json.Email }}",
+        "subject": "={{ $('AI: size the project').item.json.output.reply_subject }}",
+        "emailFormat": "html",
+        "html": "={{ $('AI: size the project').item.json.output.reply_html }}",
+        "options": {
+          "appendAttribution": false,
+          "replyTo": "aymanel-gendy@hotmail.com"
+        }
+      },
+      "id": "55f5c7e7-9471-4782-b0af-9206c303338a",
+      "name": "Send reply to client",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1440,
+        660
+      ]
+    }
+  ],
+  "connections": {
+    "Website form (Netlify)": {
+      "main": [
+        [
+          {
+            "node": "Which form?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Which form?": {
+      "main": [
+        [
+          {
+            "node": "Email me: CV downloaded",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI: personal line",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Email me: new message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq AI (line)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI: personal line",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI: personal line": {
+      "main": [
+        [
+          {
+            "node": "Send proposal to client",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send proposal to client": {
+      "main": [
+        [
+          {
+            "node": "Email me: proposal sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Project intake form": {
+      "main": [
+        [
+          {
+            "node": "AI: size the project",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply format": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI: size the project",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq AI (sizing)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI: size the project",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI: size the project": {
+      "main": [
+        [
+          {
+            "node": "Lead row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead row": {
+      "main": [
+        [
+          {
+            "node": "Save lead to sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save lead to sheet": {
+      "main": [
+        [
+          {
+            "node": "Ask me to approve",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask me to approve": {
+      "main": [
+        [
+          {
+            "node": "Approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved?": {
+      "main": [
+        [
+          {
+            "node": "Send reply to client",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
