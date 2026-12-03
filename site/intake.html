@@ -25,8 +25,15 @@
     .chip b { display: inline-block; font: 500 14px var(--sans); padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); color: var(--text); cursor: pointer; user-select: none; transition: border-color .2s, background .2s; }
     .chip input:checked + b { border-color: var(--accent); background: rgba(62,224,127,.12); color: var(--accent); }
     .chip input:focus-visible + b { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .req { color: var(--accent); }
-    .opt { color: var(--muted); font: 400 13px var(--sans); }
+    .intake .fld > span { display: block; line-height: 1.4; }
+    .intake .fld > span::before { margin-right: 8px; }
+    .intake .row { align-items: end; }
+    .stack { display: grid; gap: 16px; }
+    .intake #other[hidden] { display: none; }
+    .intake .fld .err { color: #ff7b6e; font: 400 13px var(--sans); }
+    .intake .fld > span .hint { white-space: normal; }
+    .must { color: var(--accent); font-style: normal; margin-left: 3px; }
+    .hint { color: var(--muted); font: 400 13px var(--sans); font-style: normal; margin-left: 6px; white-space: nowrap; }
     .money { display: flex; align-items: center; gap: 10px; }
     .money input { flex: 1; }
     .money em { font: 600 14px var(--mono); color: var(--muted); font-style: normal; }
@@ -49,16 +56,16 @@
         <p class="hp"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
 
         <div class="row">
-          <label class="fld" data-req><span>Your name <i class="req">*</i></span><input name="Your name" type="text" autocomplete="name"></label>
-          <label class="fld" data-req data-email><span>Email <i class="req">*</i></span><input name="Email" type="email" autocomplete="email" placeholder="you@company.com"></label>
+          <label class="fld" data-req><span>Your name <i class="must">*</i></span><input name="Your name" type="text" autocomplete="name"></label>
+          <label class="fld" data-req data-email><span>Email <i class="must">*</i></span><input name="Email" type="email" autocomplete="email" placeholder="you@company.com"></label>
         </div>
         <div class="row">
-          <label class="fld"><span>WhatsApp number <i class="opt">optional</i></span><input name="WhatsApp number" type="tel" autocomplete="tel"></label>
-          <label class="fld"><span>Company or product name <i class="opt">optional</i></span><input name="Company or product name" type="text" autocomplete="organization"></label>
+          <label class="fld"><span>WhatsApp number <i class="hint">optional</i></span><input name="WhatsApp number" type="tel" autocomplete="tel"></label>
+          <label class="fld"><span>Company or product name <i class="hint">optional</i></span><input name="Company or product name" type="text" autocomplete="organization"></label>
         </div>
 
         <fieldset class="fld" data-req data-multi style="border:0;padding:0;margin:0">
-          <span>What needs testing? <i class="req">*</i> <i class="opt">pick all that apply</i></span>
+          <span>What needs testing? <i class="must">*</i> <i class="hint">pick all that apply</i></span>
           <div class="chips" data-name="What needs testing?">
             <label class="chip"><input type="checkbox" value="Web"><b>Web</b></label>
             <label class="chip"><input type="checkbox" value="Android"><b>Android</b></label>
@@ -69,11 +76,11 @@
           </div>
         </fieldset>
 
-        <label class="fld" data-req><span>Describe the product in 2 or 3 lines <i class="req">*</i></span>
+        <label class="fld" data-req><span>Describe the product in 2 or 3 lines <i class="must">*</i></span>
           <textarea name="Describe the product in 2 or 3 lines" rows="3" placeholder="What it does, who uses it, and a link if you have one"></textarea></label>
 
         <fieldset class="fld" data-req data-multi style="border:0;padding:0;margin:0">
-          <span>What kind of testing do you need? <i class="req">*</i> <i class="opt">pick all that apply</i></span>
+          <span>What kind of testing do you need? <i class="must">*</i> <i class="hint">pick all that apply</i></span>
           <div class="chips" data-name="What kind of testing do you need?" id="kinds">
             <label class="chip"><input type="checkbox" value="Functional"><b>Functional</b></label>
             <label class="chip"><input type="checkbox" value="Regression"><b>Regression</b></label>
@@ -82,27 +89,27 @@
             <label class="chip"><input type="checkbox" value="Performance"><b>Performance</b></label>
             <label class="chip"><input type="checkbox" value="Not sure / Other"><b>Not sure / Other</b></label>
           </div>
-          <label class="fld" id="other" hidden style="margin-top:10px"><span class="opt">Tell me what you need, in your own words</span>
+          <label class="fld" id="other" hidden style="margin-top:10px"><span>Tell me what you need, in your own words</span>
             <textarea name="Not sure, or need something else? Tell me what you need" rows="3"></textarea></label>
         </fieldset>
 
-        <div class="row">
-          <label class="fld" data-req><span>Do you have requirements or test cases? <i class="req">*</i></span>
+        <div class="stack">
+          <label class="fld" data-req><span>Do you have requirements or test cases? <i class="must">*</i></span>
             <select name="Do you have requirements or test cases?"><option value="">Choose one</option><option>Yes</option><option>Partly</option><option>No</option></select></label>
-          <label class="fld" data-req><span>Can you give me a test environment and test accounts? <i class="req">*</i></span>
+          <label class="fld" data-req><span>Can you give me a test environment and test accounts? <i class="must">*</i></span>
             <select name="Can you give me a test environment and test accounts?"><option value="">Choose one</option><option>Yes</option><option>No</option><option>Need help setting one up</option></select></label>
         </div>
 
-        <label class="fld"><span>Tech stack <i class="opt">optional</i></span><input name="Tech stack" type="text" placeholder="For example React, .NET, Flutter"></label>
+        <label class="fld"><span>Tech stack <i class="hint">optional</i></span><input name="Tech stack" type="text" placeholder="For example React, .NET, Flutter"></label>
 
         <div class="row">
-          <label class="fld" data-req><span>When do you need it done? <i class="req">*</i></span>
+          <label class="fld" data-req><span>When do you need it done? <i class="must">*</i></span>
             <select name="When do you need it done?"><option value="">Choose one</option><option>Within 1 week</option><option>Within 2 weeks</option><option>Within a month</option><option>Flexible</option></select></label>
-          <label class="fld" data-req><span>Your budget in EGP <i class="req">*</i></span>
-            <span class="money"><input name="Your budget in EGP" type="text" inputmode="numeric"><em>EGP</em></span></label>
+          <label class="fld" data-req><span>Your budget in EGP <i class="must">*</i></span>
+            <div class="money"><input name="Your budget in EGP" type="text" inputmode="numeric"><em>EGP</em></div></label>
         </div>
 
-        <label class="fld"><span>Anything else? <i class="opt">optional, links to files welcome</i></span>
+        <label class="fld"><span>Anything else? <i class="hint">optional, links to files welcome</i></span>
           <textarea name="Anything else?" rows="3"></textarea></label>
 
         <p class="fail" id="fail" hidden></p>
@@ -133,7 +140,7 @@
         const el = q.querySelector("input,select,textarea"); ok = el.value.trim() !== "";
         if (ok && q.hasAttribute("data-email")) { ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()); msg = "Enter a valid email"; }
       }
-      if (!ok) { q.classList.add("bad"); const p = document.createElement("span"); p.className = "err"; p.textContent = msg; q.appendChild(p); }
+      if (!ok) { q.classList.add("bad"); const p = document.createElement("small"); p.className = "err"; p.textContent = msg; q.appendChild(p); }
       return ok;
     };
     f.addEventListener("change", (e) => { const q = e.target.closest("[data-req]"); if (q && q.classList.contains("bad")) check(q); });
