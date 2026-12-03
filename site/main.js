@@ -110,7 +110,7 @@ document.querySelectorAll(".svc-go").forEach((b) => b.addEventListener("click", 
 const details = document.getElementById("f-details");
 const hint = details.placeholder;
 select.addEventListener("change", () => {
-  const job = select.value === "Job opportunity";
+  const job = select.value === "Job Opportunity";
   details.placeholder = job ? "The role, the company, and a link to the job post if you have one." : hint;
   document.getElementById("details-label").textContent = job ? "Tell me about the role" : "What are we testing?";
 });
