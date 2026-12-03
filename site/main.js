@@ -2,7 +2,20 @@
 // The CV file lives next to this page. To update it, replace site/AymanElGendy_CV.pdf.
 const CV_URL = "AymanElGendy_CV.pdf";
 const EMAIL = "aymanel-gendy@hotmail.com";
+// Forms go straight to Ayman's n8n, which emails him and sends the proposal
+const FORM_URL = "https://helga-postmammary-nonmutably.ngrok-free.dev/webhook/netlify-form";
 // --------------------------------
+
+// Send a form to n8n. Uses a simple form-encoded POST so the browser needs no CORS preflight.
+async function sendForm(formEl) {
+  const fd = new FormData(formEl);
+  if (fd.get("company-website")) return; // honeypot filled: a bot, drop it quietly
+  const body = new URLSearchParams();
+  body.set("form_name", fd.get("form-name") || formEl.getAttribute("name"));
+  body.set("created_at", new Date().toISOString());
+  for (const [k, v] of fd) if (k !== "form-name" && k !== "company-website") body.set(k, v);
+  await fetch(FORM_URL, { method: "POST", mode: "no-cors", body });
+}
 
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.documentElement.classList.add("js");
@@ -22,7 +35,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !cvModal
 cvForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   try {
-    await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(cvForm)).toString() });
+    await sendForm(cvForm);
   } catch {}
   cvForm.hidden = true; cvReady.hidden = false;
   const open = document.getElementById("cv-open");
@@ -182,26 +195,32 @@ select.addEventListener("change", () => {
 });
 document.querySelectorAll(".svc-go").forEach((b) => b.addEventListener("click", () => select.dispatchEvent(new Event("change"))));
 
-// Submit to Netlify without leaving the page; falls back to normal submit
+// Submit to n8n without leaving the page; if it can't be reached, offer email instead
 const form = document.getElementById("req-form");
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   form.classList.add("busy");
   try {
-    const res = await fetch("/", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(new FormData(form)).toString(),
-    });
-    if (!res.ok) throw new Error(res.status);
+    await sendForm(form);
     form.classList.add("done");
     form.reset();
   } catch {
-    form.submit();
+    const d = form.querySelector("[name=details]").value, svc = form.querySelector("[name=service]").value;
+    alertFallback(svc, d);
   } finally {
     form.classList.remove("busy");
   }
 });
+
+function alertFallback(svc, details) {
+  const t = document.getElementById("toast");
+  const href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(svc || "Service request") + "&body=" + encodeURIComponent(details || "");
+  t.innerHTML = "";
+  t.append("The form couldn't be sent right now. ");
+  const a = document.createElement("a"); a.href = href; a.textContent = "Email me at " + EMAIL; t.append(a);
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 9000);
+}
 
 // Bug hunt: 5 bugs hidden on the page
 const bugs = [...document.querySelectorAll("[data-bug]")];
