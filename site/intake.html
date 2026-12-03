@@ -29,7 +29,7 @@
     .intake .fld > span::before { margin-right: 8px; }
     .intake .row { align-items: end; }
     .stack { display: grid; gap: 16px; }
-    .intake #other[hidden] { display: none; }
+    .intake #other[hidden], .intake #when-note[hidden] { display: none; }
     .intake .fld .err { color: #ff7b6e; font: 400 13px var(--sans); }
     .intake .fld > span .hint { white-space: normal; }
     .must { color: var(--accent); font-style: normal; margin-left: 3px; }
@@ -108,6 +108,8 @@
           <label class="fld" data-req><span>Your budget in EGP <i class="must">*</i></span>
             <div class="money"><input name="Your budget in EGP" type="text" inputmode="numeric"><em>EGP</em></div></label>
         </div>
+        <label class="fld" id="when-note" hidden><span>Your timeline, in your own words <i class="hint">optional</i></span>
+          <input id="when-text" type="text" placeholder="For example: around mid-January, or before our launch"></label>
 
         <label class="fld"><span>Anything else? <i class="hint">optional, links to files welcome</i></span>
           <textarea name="Anything else?" rows="3"></textarea></label>
@@ -128,6 +130,8 @@
     const FORM_URL = "https://helga-postmammary-nonmutably.ngrok-free.dev/webhook/netlify-form";
     const EMAIL = "aymanel-gendy@hotmail.com";
     const f = document.getElementById("intake"), fail = document.getElementById("fail"), other = document.getElementById("other");
+    const when = f.querySelector('[name="When do you need it done?"]'), whenNote = document.getElementById("when-note"), whenText = document.getElementById("when-text");
+    when.addEventListener("change", () => { whenNote.hidden = when.value !== "Flexible"; if (!whenNote.hidden) whenText.focus(); });
     document.getElementById("kinds").addEventListener("change", () => {
       other.hidden = !document.querySelector('#kinds input[value="Not sure / Other"]:checked');
     });
@@ -155,6 +159,7 @@
       body.set("created_at", new Date().toISOString());
       f.querySelectorAll("input[name],select[name],textarea[name]").forEach((el) => { if (el.name !== "company-website") body.set(el.name, el.value.trim()); });
       f.querySelectorAll(".chips").forEach((box) => body.set(box.dataset.name, picked(box).join(", ")));
+      if (when.value === "Flexible" && whenText.value.trim()) body.set(when.name, "Flexible: " + whenText.value.trim());
       f.classList.add("busy");
       try {
         await fetch(FORM_URL, { method: "POST", mode: "no-cors", body });
