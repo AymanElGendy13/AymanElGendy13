@@ -1,6 +1,6 @@
 // ---- Edit these two values ----
-// Paste your Google Drive CV share link here (Share > Anyone with the link > Viewer).
-const CV_URL = "";
+// The CV file lives next to this page. To update it, replace site/AymanElGendy_CV.pdf.
+const CV_URL = "AymanElGendy_CV.pdf";
 const EMAIL = "aymanel-gendy@hotmail.com";
 // --------------------------------
 
