@@ -411,3 +411,5 @@ h3 { font: 700 21px/1.25 var(--head); letter-spacing: -.01em; margin: 0 0 8px; }
 @keyframes fadein { from { opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(16px) scale(.98); } }
 .modal-card form[hidden], .cv-ready[hidden] { display: none; }
+
+@media (min-width: 1000px) { .svc-cta { grid-column: span 2; } }
